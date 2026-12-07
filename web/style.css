@@ -11,3 +11,12 @@
 .canadian small{display:block;margin-top:.5rem;color:#514b45}
 .canadian :focus-visible{outline:3px solid #973521;outline-offset:2px}
 @media(min-width:52rem){.canadian details:not([open]){display:inline-block;vertical-align:top;margin-right:.6rem;border:0}.canadian details:not([open]) summary{padding:.4rem .55rem;border:1px solid #c7b59e;border-radius:.3rem}}
+
+#nostalgia{background:#f0f6f4;border-left-color:#216759}
+#nostalgia summary{color:#14594f}
+#shuffle{margin:.65rem 0}
+.next-shelf{display:block;margin-top:.6rem}
+#shelves details{scroll-margin-top:1rem;max-width:100%;overflow-wrap:anywhere}
+#shelves details[open]{padding:.65rem 1rem;background:#fff;border:1px solid #91a49c;border-radius:.4rem;margin:.5rem 0}
+#shelves details[open] summary{font-size:1.12rem}
+#shelves .actions button:last-child{font-size:.86rem;padding:.4rem .6rem}

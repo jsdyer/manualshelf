@@ -34,6 +34,16 @@ def main():
                 page.route('https://coolcode.ca/**',lambda r:r.abort())
                 url=f'http://127.0.0.1:{server.server_port}/manualshelf/'
                 page.route('https://archive.org/metadata/manualzilla-id-7395008',lambda r:r.fulfill(json={'metadata':{'identifier':'manualzilla-id-7395008','title':'Bold archive edition'},'files':[]},headers={'Access-Control-Allow-Origin':'*'}))
+                page.set_viewport_size({'width':320,'height':760})
+                page.goto(url+'#mavica')
+                expect(page.locator('#mavica[open]')).to_contain_text('30 to 40')
+                expect(page.locator('#mavica a').first).to_have_attribute('href','https://archive.org/download/central-manuals-camera_sony_MVCFD5.pdf/MVCFD5.pdf#page=18')
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                page.locator('#shuffle button').click()
+                picked=page.url.split('#')[-1]
+                page.locator('#'+picked+' button').last.click()
+                assert page.url.split('#')[-1]!=picked
+                page.set_viewport_size({'width':1280,'height':1000})
                 page.goto(url+'#canada')
                 page.get_by_text('BlackBerry Bold 9930',exact=True).click()
                 expect(page.get_by_role('link',name='Open PDF page 57')).to_have_attribute('href','https://archive.org/download/manualzilla-id-7395008/7395008.pdf#page=57')

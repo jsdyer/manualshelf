@@ -1,7 +1,7 @@
 {
   "id": "manualshelf",
   "title": "Manual Shelf",
-  "description": "Find equipment manuals, jump to pages in Canadian technology guides, search PDFs, compare editions and save a private equipment cabinet.",
+  "description": "Revisit dial-up modems, floppy disk cameras and Canadian technology through original manual pages. Search other models, compare editions and save a private cabinet.",
   "category": "projects",
   "tags": [
     "manuals",
@@ -15,7 +15,17 @@
     "Kobo",
     "Nortel",
     "Matrox",
-    "Paradigm"
+    "Paradigm",
+    "vintage electronics",
+    "dial-up",
+    "Hayes",
+    "Nokia",
+    "Polaroid",
+    "VHS",
+    "Sony Mavica",
+    "ATI",
+    "PalmPilot",
+    "Sportster"
   ],
   "icon": "library-big",
   "url": "/manualshelf/",
