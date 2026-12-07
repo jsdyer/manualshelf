@@ -44,7 +44,9 @@ def main():
                 page.locator('#'+picked+' button').last.click()
                 assert page.url.split('#')[-1]!=picked
                 page.set_viewport_size({'width':1280,'height':1000})
+                # A random pick can already have opened the BlackBerry. Start this case fresh.
                 page.goto(url+'#canada')
+                page.reload()
                 page.get_by_text('BlackBerry Bold 9930',exact=True).click()
                 expect(page.get_by_role('link',name='Open PDF page 57')).to_have_attribute('href','https://archive.org/download/manualzilla-id-7395008/7395008.pdf#page=57')
                 page.get_by_role('button',name='Inspect and save BlackBerry Bold 9930').click()
