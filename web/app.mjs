@@ -1,5 +1,5 @@
 import {mountPDFSearch,verifyFile} from './pdf-search.mjs';
-import {SCHEMA,searchURL,parseSearch,parseDetail,metadataURL,itemURL,savedItem,parseCabinet,mergeCabinet,cabinetCSV,csv,bytes,aliasesFor} from './model.mjs';
+import {SCHEMA,normalizeItem,searchURL,parseSearch,parseDetail,metadataURL,itemURL,savedItem,parseCabinet,mergeCabinet,cabinetCSV,csv,bytes,aliasesFor} from './model.mjs';
 const $=id=>document.getElementById(id), KEY='coolcode:manualshelf:cabinet';
 let config={pageSize:24,presets:[]},items=[],cabinet=[],selected=null,compare=new Map(),page=1,total=0,query='',scope='manuals',sort='relevance',searchController,detailController;
 const details=new Map();
@@ -23,6 +23,21 @@ function renderDetail(item,loading=false){const panel=$('detail');panel.replaceC
 async function showDetail(item){selected=item;detailController?.abort();detailController=new AbortController();const active=detailController;renderDetail(item,true);$('detail').scrollIntoView({behavior:'smooth',block:'nearest'});try{let d=details.get(item.id);if(!d){const timer=setTimeout(()=>active.abort(),25000);try{d=parseDetail(await getJSON(metadataURL(item.id),active.signal),item.id);}finally{clearTimeout(timer);}details.set(item.id,d);}if(active!==detailController)return;selected=d;if(compare.has(d.id))compare.set(d.id,d);renderDetail(d);}catch(e){if(active!==detailController)return;renderDetail(item);$('detail').append(el('p',e.name==='AbortError'?'The archive lookup timed out. Open the source or retry.':'Could not inspect files: '+e.message,'error'));}}
 function renderCabinet(){const q=$('cabinet-filter').value.toLowerCase();const shown=cabinet.filter(i=>[i.title,i.equipment,i.notes,i.creator].join(' ').toLowerCase().includes(q));$('cabinet').replaceChildren(...shown.map(i=>card(i,true)));if(!shown.length)$('cabinet').append(el('p',cabinet.length?'No saved records match that filter.':'Your cabinet is empty. Inspect a search result and choose Save to my cabinet.','empty'));$('saved-count').textContent=cabinet.length;}
 function renderComparison(){const out=$('comparison');out.replaceChildren();if(!compare.size){out.append(el('p','Choose Compare on two or three records to put their metadata side by side.','empty'));return;}const wrap=el('div',undefined,'compare-wrap'),table=el('table'),head=el('tr');head.append(el('th','Recorded field'));for(const i of compare.values()){const th=el('th');th.append(el('strong',i.title),button('Remove',()=>toggleCompare(i)));head.append(th);}table.append(head);for(const [label,fn] of [['Creator',i=>i.creator||'Not stated'],['Record date',i=>i.year||'Not stated'],['Language',i=>i.language||'Not stated'],['Type inferred from title',i=>i.kind],['Metadata checked',i=>i.checkedAt?new Date(i.checkedAt).toLocaleString():'Not recorded'],['File formats',i=>i.files?[...new Set(i.files.map(f=>f.format))].join(', ')||'No public document files':'Inspect this record to load its files'],['Source',i=>itemURL(i.id)]]){const tr=el('tr');tr.append(el('th',label));for(const i of compare.values()){const td=el('td');td.append(label==='Source'?link('Open source ↗',fn(i)):document.createTextNode(fn(i)));tr.append(td);}table.append(tr);}wrap.append(table);out.append(wrap);}
+for(const example of document.querySelectorAll('#canada details[data-manual]')){
+  const title=example.querySelector('summary').textContent;
+  const inspect=button('Inspect and save',()=>{
+    const item=normalizeItem({identifier:example.dataset.manual,title});
+    showDetail(item);
+    $('detail').tabIndex=-1;
+    $('detail').focus({preventScroll:true});
+  });
+  inspect.setAttribute('aria-label','Inspect and save '+title);
+  example.querySelector('.actions').prepend(inspect);
+}
+document.querySelector('a[href="#canada"]').addEventListener('click',()=>{
+  tab('search');
+  $('canada').scrollIntoView();
+});
 $('search-form').addEventListener('submit',e=>{e.preventDefault();search(1);});$('previous').onclick=()=>search(page-1);$('next').onclick=()=>search(page+1);document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$('cabinet-filter').oninput=renderCabinet;$('clear-compare').onclick=()=>{compare.clear();$('compare-count').textContent=0;renderComparison();renderResults();renderCabinet();};$('export-json').onclick=()=>download('manualshelf-cabinet.json',JSON.stringify({schema:SCHEMA,exportedAt:new Date().toISOString(),items:cabinet},null,2),'application/json');$('export-csv').onclick=()=>download('manualshelf-cabinet.csv',cabinetCSV(cabinet),'text/csv;charset=utf-8');$('import').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{if(file.size>3e6)throw Error('Choose a cabinet file smaller than 3 MB.');const imported=parseCabinet(await file.text());const next=mergeCabinet(cabinet,imported), added=next.length-cabinet.length;if(saveCabinet(next)){renderCabinet();status('cabinet-status','Imported '+added+' new records. Cabinet now contains '+next.length+' manuals. Existing records were kept.');}}catch(error){status('cabinet-status','Import failed: '+error.message,true);}e.target.value='';};
 try{const raw=localStorage.getItem(KEY);if(raw)cabinet=parseCabinet(raw);}catch{status('cabinet-status','Saved cabinet could not be read. Import a backup to recover it.',true);}
 try{config=await fetch('./config.json').then(r=>r.json());if(!Number.isInteger(config.pageSize)||config.pageSize<1||config.pageSize>50)config.pageSize=24;}catch{status('search-status','Search examples could not load. You can still enter any model.',true);}

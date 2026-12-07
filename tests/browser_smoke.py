@@ -33,6 +33,12 @@ def main():
                 page.route('https://archive.org/services/img/*',lambda r:r.abort())
                 page.route('https://coolcode.ca/**',lambda r:r.abort())
                 url=f'http://127.0.0.1:{server.server_port}/manualshelf/'
+                page.route('https://archive.org/metadata/manualzilla-id-7395008',lambda r:r.fulfill(json={'metadata':{'identifier':'manualzilla-id-7395008','title':'Bold archive edition'},'files':[]},headers={'Access-Control-Allow-Origin':'*'}))
+                page.goto(url+'#canada')
+                page.get_by_text('BlackBerry Bold 9930',exact=True).click()
+                expect(page.get_by_role('link',name='Open PDF page 57')).to_have_attribute('href','https://archive.org/download/manualzilla-id-7395008/7395008.pdf#page=57')
+                page.get_by_role('button',name='Inspect and save BlackBerry Bold 9930').click()
+                expect(page.locator('#detail')).to_contain_text('Bold archive edition')
                 page.goto(url); page.locator('#query').fill('Arbitrary ZX900');page.get_by_role('button',name='Search archive',exact=True).click()
                 expect(page.locator('#results .card')).to_have_count(2)
                 page.get_by_role('button',name='Inspect files').first.click()

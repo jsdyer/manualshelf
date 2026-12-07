@@ -7,7 +7,7 @@ Find archived equipment manuals, inspect their editions and save a private equip
 Search any manufacturer/model or manual title, inspect document formats and original versus generated files, label your equipment, and save page references or repair notes. Compare up to three records and export a cabinet backup or a file manifest.
 
 <!-- coolcode:guide -->
-Search your manufacturer and model, then inspect the source record before choosing a PDF or other document format. Archive dates and title-based manual types do not establish compatibility; verify the exact model, region and revision in the document. Save an equipment label and notes only when you choose, compare up to three records, and export a cabinet backup. Search terms and selected item IDs go to Internet Archive; your private labels, notes and imported cabinet stay on your device. Restricted files remain subject to Internet Archive access controls.
+Open a BlackBerry keyboard shortcut, a Kobo dictionary page or a Nortel memory-button guide. Inspect the exact archive record to save it. Search your manufacturer and model, then inspect the source record before choosing a PDF or other document format. Archive dates and title-based manual types do not establish compatibility; verify the exact model, region and revision in the document. Save an equipment label and notes only when you choose, compare up to three records, and export a cabinet backup. Search terms and selected item IDs go to Internet Archive; your private labels, notes and imported cabinet stay on your device. Restricted files remain subject to Internet Archive access controls.
 Configured model-number aliases expand exact model searches; aliases are search aids, never a compatibility guarantee. Inspect a record to compare file formats and editions, then search a selected PDF’s existing text layer locally. Results link to exact PDF file pages and offer citations that distinguish file pages from printed numbering. Download availability checks make a bounded GET request and display the response status and time; metadata alone is not labelled verified. PDFs are fetched only after Search PDF pages, or a visitor can choose a local PDF without uploading it. Local-file citations do not claim a match to the selected archive edition. Search is limited to 50 MB and 500 pages; image-only scans need OCR from the provider. Your cabinet and notes stay local.
 <!-- /coolcode:guide -->
 
@@ -24,6 +24,10 @@ Configured model-number aliases expand exact model searches; aliases are search 
 ## Privacy and storage
 
 Searches, selected archive IDs, thumbnails and opened document URLs contact Internet Archive. Equipment labels, notes and cabinet files remain local. Cabinet data is written only after Save or Import under `coolcode:manualshelf:cabinet`; export JSON before clearing browser data. CSV exports guard spreadsheet formula-leading cells. There is no cloud sync or account. The common CoolCode visitor counter records aggregate tool visits, not your cabinet or search terms. This app does not load a third-party font service; fonts fall back to installed system fonts.
+
+## Canadian technology
+
+The [five Canadian examples](https://coolcode.ca/manualshelf/#canada) use fixed public Internet Archive IDs and PDF viewer page numbers checked on December 7, 2026. The company connection comes from the cited history or the manual itself. Copies may cover other markets. The site links to the source documents and does not bundle them. To add one, check the PDF cover, edition, company connection and page. Copy a `details[data-manual]` block in `web/index.html`, replace its ID, summary, explanation and both links. The inspect button reads live metadata only after selection.
 
 ## Expand or customize
 

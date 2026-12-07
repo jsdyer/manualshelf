@@ -1,7 +1,7 @@
 {
   "id": "manualshelf",
   "title": "Manual Shelf",
-  "description": "Find equipment manuals, search PDF pages, compare editions and save a private equipment cabinet.",
+  "description": "Find equipment manuals, jump to pages in Canadian technology guides, search PDFs, compare editions and save a private equipment cabinet.",
   "category": "projects",
   "tags": [
     "manuals",
@@ -9,7 +9,13 @@
     "repair",
     "Internet Archive",
     "cameras",
-    "computers"
+    "computers",
+    "Canada",
+    "BlackBerry",
+    "Kobo",
+    "Nortel",
+    "Matrox",
+    "Paradigm"
   ],
   "icon": "library-big",
   "url": "/manualshelf/",
